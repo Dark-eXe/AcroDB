@@ -31,3 +31,17 @@ def aws_identity():
     import boto3
     sts = boto3.client("sts", region_name="us-east-1")
     return sts.get_caller_identity()
+
+@app.get("debug/dynamodb")
+def test_dynamodb():
+    import boto3
+
+    dynamodb = boto3.client("dynamodb", region_name="us-east-1")
+    response = dynamodb.describe_table(
+        TableName = "Parkourpedia"
+    )
+
+    return {
+        "table": response["Table"]["TableName"],
+        "status": response["Table"]["TableStatus"]
+    }
