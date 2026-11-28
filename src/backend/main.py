@@ -32,7 +32,7 @@ def aws_identity():
     sts = boto3.client("sts", region_name="us-east-1")
     return sts.get_caller_identity()
 
-@app.get("debug/dynamodb")
+@app.get("/debug/dynamodb")
 def test_dynamodb():
     import boto3
 
