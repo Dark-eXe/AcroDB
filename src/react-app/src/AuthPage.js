@@ -19,7 +19,6 @@ function AuthPage({ openaiKey, setOpenaiKey, handleLogin, creds }) {
 
 
   const handleSaveApiKey = () => {
-    sessionStorage.setItem("openai_api_key", openaiKey);
     setShowApiModal(false);
   };
 
