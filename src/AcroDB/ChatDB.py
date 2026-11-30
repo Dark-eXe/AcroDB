@@ -136,7 +136,7 @@ class ChatDB():
         # translation
         try:
             response = self.__client.chat.completions.create(
-                model="gpt-4",
+                model="gpt-5.6-sol",
                 messages=self.__chat_log[-3:] if len(self.__chat_log) > 3 else self.__chat_log
             )
         except RateLimitError as error:
