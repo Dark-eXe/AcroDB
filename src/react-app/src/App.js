@@ -52,7 +52,8 @@ function AppRoutes() {
           setCreds(newCreds);
           window.history.replaceState(null, "", location.pathname);
         } else {
-          console.error("❌ AWS credential error:", err);
+          console.error("AWS credential error")
+          //console.error("AWS credential error:", err);
         }
       });
     } else {

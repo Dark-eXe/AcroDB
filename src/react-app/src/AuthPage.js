@@ -12,7 +12,8 @@ function AuthPage({ openaiKey, setOpenaiKey, handleLogin, creds }) {
     const openaiReady = storedKey || openaiKey;
 
     if (creds?.accessKeyId && openaiReady) {
-      console.log("✅ Redirecting with creds:", creds);
+      console.log("Navigating to /")
+      // console.log("Redirecting with creds:", creds);
       navigate("/", { replace: true });
     }
   }, [creds, openaiKey, navigate]);
