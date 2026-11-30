@@ -4,7 +4,7 @@ from backend.services.query_handler import handle_query
 from backend.core.session import get_dynamodb_resources
 from backend.core.config import PROMPT_PATH
 from backend.core.rate_limit import limiter
-import logging
+# import logging
 
 router = APIRouter()
 
@@ -19,8 +19,8 @@ async def query_chatdb(
     body_dict = await request.json()
     body = QueryRequest(**body_dict)
 
-    logger = logging.getLogger(__name__)
-    logger.info(f"User {body.aws_access_key_id} submitted: {body.query}")
+    # logger = logging.getLogger(__name__)
+    # logger.info(f"User {body.aws_access_key_id} submitted: {body.query}")
 
     result, has_more = handle_query(
         query=body.query,
