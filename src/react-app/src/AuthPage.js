@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AiFillOpenAI } from "react-icons/ai";
 import { FaAws } from "react-icons/fa";
 
-function AuthPage({ openaiKey, setOpenaiKey, handleLogin, creds }) {
+function AuthPage({ openaiKey, setOpenaiKey, handleLogin, isAuthenticated }) {
   const [showApiModal, setShowApiModal] = useState(false);
   const navigate = useNavigate();
 
@@ -11,12 +11,11 @@ function AuthPage({ openaiKey, setOpenaiKey, handleLogin, creds }) {
     const storedKey = sessionStorage.getItem("openai_api_key");
     const openaiReady = storedKey || openaiKey;
 
-    if (creds?.accessKeyId && openaiReady) {
+    if (isAuthenticated && openaiReady) {
       console.log("Navigating to /")
-      // console.log("Redirecting with creds:", creds);
       navigate("/", { replace: true });
     }
-  }, [creds, openaiKey, navigate]);
+  }, [isAuthenticated, openaiKey, navigate]);
 
 
   const handleSaveApiKey = () => {
@@ -40,13 +39,13 @@ function AuthPage({ openaiKey, setOpenaiKey, handleLogin, creds }) {
         <br />
         <h6>Authenticate with AWS and OpenAI Credentials</h6> <br />
 
-        {!creds?.accessKeyId && (
+        {!isAuthenticated && (
           <button className="btn btn-outline-warning btn-lg mb-3" onClick={handleLogin}>
             <FaAws />
           </button>
         )}
 
-        {creds?.accessKeyId && (
+        {isAuthenticated && (
           <div className="btn btn-outline-success btn-lg mb-3">
             <FaAws />
           </div>

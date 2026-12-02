@@ -7,7 +7,6 @@ import {
   Navigate,
   useLocation
 } from "react-router-dom";
-import { CognitoIdentityCredentials, config } from "aws-sdk";
 import MainPage from "./MainPage";
 import AuthPage from "./AuthPage";
 import Navbar from "./Navbar";
@@ -23,8 +22,10 @@ function App() {
 
 function AppRoutes() {
   const [openaiKey, setOpenaiKey] = useState(sessionStorage.getItem("openai_api_key") || "");
-  const [creds, setCreds] = useState({});
-  const location = useLocation();  // <-- FIX: use react-router's location
+  const location = useLocation();
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => Boolean(sessionStorage.getItem("cognito_id_token"))
+  );
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -32,37 +33,10 @@ function AppRoutes() {
     if (hash.includes("id_token")) {
       const idToken = new URLSearchParams(hash.replace("#", "?")).get("id_token");
       sessionStorage.setItem("cognito_id_token", idToken);
+      setIsAuthenticated(true);
 
-      config.region = "us-east-1";
-      config.credentials = new CognitoIdentityCredentials({
-        IdentityPoolId: "us-east-1:d61e5ada-6ae3-4670-b58d-16666fee8379",
-        Logins: {
-          "cognito-idp.us-east-1.amazonaws.com/us-east-1_wFEVP6OdC": idToken,
-        },
-      });
-
-      config.credentials.get((err) => {
-        if (!err) {
-          const newCreds = {
-            accessKeyId: config.credentials.accessKeyId,
-            secretAccessKey: config.credentials.secretAccessKey,
-            sessionToken: config.credentials.sessionToken,
-          };
-          sessionStorage.setItem("aws_creds", JSON.stringify(newCreds));
-          setCreds(newCreds);
-          window.history.replaceState(null, "", location.pathname);
-        } else {
-          console.error("AWS credential error")
-          //console.error("AWS credential error:", err);
-        }
-      });
-    } else {
-      const storedCreds = sessionStorage.getItem("aws_creds");
-      if (storedCreds) {
-        const parsedCreds = JSON.parse(storedCreds);
-        setCreds(parsedCreds);
-      }
-    }
+      window.history.replaceState(null, null, window.location.pathname); // Remove the hash from the URL
+    } 
   }, [location]);
 
   const handleLogin = () => {
@@ -79,15 +53,15 @@ function AppRoutes() {
             openaiKey={openaiKey}
             setOpenaiKey={setOpenaiKey}
             handleLogin={handleLogin}
-            creds={creds}
+            isAuthenticated={isAuthenticated}
           />
         }
       />
       <Route
         path="/"
         element={
-          creds.accessKeyId && openaiKey
-            ? <MainPage openaiKey={openaiKey} creds={creds} />
+          isAuthenticated && openaiKey
+            ? <MainPage openaiKey={openaiKey} isAuthenticated={isAuthenticated} />
             : <Navigate to="/auth" replace />
         }
       />

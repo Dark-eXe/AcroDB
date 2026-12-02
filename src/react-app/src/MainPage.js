@@ -14,7 +14,7 @@ import { MdExpandMore } from "react-icons/md";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 
-function MainPage({ openaiKey, creds }) {
+function MainPage({ openaiKey, isAuthenticated }) {
   const [query, setQuery] = useState("");
   const [response, setResponse] = useState([]);
   const [page, setPage] = useState(1);
@@ -45,9 +45,6 @@ function MainPage({ openaiKey, creds }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           query,
-          aws_access_key_id: creds.accessKeyId,
-          aws_secret_access_key: creds.secretAccessKey,
-          aws_session_token: creds.sessionToken,
           openai_api_key: openaiKey
         })
       });
@@ -124,7 +121,7 @@ function MainPage({ openaiKey, creds }) {
     }
   };
 
-  const disabled = !query.trim() || !creds?.accessKeyId || !openaiKey;
+  const disabled = !query.trim() || !isAuthenticated || !openaiKey;
 
   const filtered = response.filter(item =>
     typeof item === "string" || JSON.stringify(item).toLowerCase().includes(searchTerm)
@@ -136,7 +133,7 @@ function MainPage({ openaiKey, creds }) {
         <source src="/mv.mp4" type="video/mp4" />
       </video>
       <div className="container text-center mt-5 pt-4 bg-black bg-opacity-75">
-        {(!creds.accessKeyId || !openaiKey) ? (
+        {(!isAuthenticated || !openaiKey) ? (
           <small className="d-block mb-2">
             Please authenticate:
             <Link className="nav-link" to="/auth">
