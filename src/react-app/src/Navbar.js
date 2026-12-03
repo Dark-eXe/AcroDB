@@ -3,7 +3,6 @@ import { Navbar, Container, Nav, Modal, Button } from "react-bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRightFromBracket, faCircleQuestion } from '@fortawesome/free-solid-svg-icons';
 import { AiFillOpenAI } from "react-icons/ai";
-import { FaAws } from "react-icons/fa";
 
 function NavBar() {
   const [showHelp, setShowHelp] = useState(false);
@@ -81,20 +80,18 @@ function NavBar() {
         <Modal.Body>
           <ul className="text-start">
             {/*<li> <strong> API endpoint is currently on pause. Contact administrator (see GitHub) to query reactivation.</strong></li>*/}
-            <li><button className="btn btn-outline-warning btn-sm mb-2"><FaAws/></button> Login securely with AWS (it's free)</li>
             <li><button className="btn btn-outline-warning btn-sm"><AiFillOpenAI/></button> Input your OpenAI API key to query <br/> 
               {/*eslint-disable-next-line*/}
-              <em><small>- your API key is session-scoped and never sent to our servers, visit <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI's API key page</a> </small></em> <br/>
-              <em><small>*non-OpenAI and cost-free LLM planned for future</small></em>
+              <em><small>Your API key is session-scoped and never sent to our servers, visit <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI's API key page</a> </small></em> <br/>
+              <em><small>Non-OpenAI and cost-free LLM planned for future</small></em>
             </li>
             <hr/>
-            <li>📝 Ask about skills, moves, or keywords like “MAG Floor” or “show backflips” <br/> ... or if you know the specific ID, even better! Also specify the discipline and event</li>
-            <li><small>ex. "WAG Vault ID 1"</small></li>
+            <li>Ask about skills, moves, or keywords like “MAG Floor” or “show backflips” <br/> Or you can specify the specific ID, discipline, and event like "WAG Vault ID 1"</li>
             <hr/>
-            <li>📦 Data fetched securely from DynamoDB and S3</li>
-            <li>📱 Horizontal orientation recommended for mobile devices</li>
+            <li>Data fetched securely from DynamoDB and S3</li>
+            <br/>
             {/*eslint-disable-next-line*/}
-            <li>🧑‍💻 See <a href="https://github.com/Dark-eXe/AcroDB" target="_blank"><small>GitHub</small></a> or email <small>turangan@usc.edu</small> for direct inquiries</li>
+            <li>See <a href="https://github.com/Dark-eXe/AcroDB" target="_blank"><small>GitHub</small></a> or email <small>turangan@alumni.usc.edu</small> for direct inquiries</li>
           </ul>
         </Modal.Body>
         <Modal.Footer>
