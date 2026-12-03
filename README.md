@@ -13,6 +13,5 @@ Chat-queried NoSQL database for gymnasts and parkour practitioners.
 
 ## acrodb.io
 <em>Website is live!</em><br/><br/>
-<img src="https://github.com/user-attachments/assets/ffca24e2-dafa-4dcd-88b8-ac8c83748e55"> <br/> $\rightarrow$ <br/>
 <img src="https://github.com/user-attachments/assets/cd1bf296-5deb-46c4-8e52-27b877d11ac2"> <br/> $\rightarrow$ <br/>
 <img src="https://github.com/user-attachments/assets/5cbaff8f-8b8c-41ef-8f37-bed5db61aa38">
