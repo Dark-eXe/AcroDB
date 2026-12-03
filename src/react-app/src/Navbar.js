@@ -3,7 +3,6 @@ import { Navbar, Container, Nav, Modal, Button } from "react-bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRightFromBracket, faCircleQuestion } from '@fortawesome/free-solid-svg-icons';
 import { AiFillOpenAI } from "react-icons/ai";
-import { FaAws } from "react-icons/fa";
 
 function NavBar() {
   const [showHelp, setShowHelp] = useState(false);
@@ -81,7 +80,6 @@ function NavBar() {
         <Modal.Body>
           <ul className="text-start">
             {/*<li> <strong> API endpoint is currently on pause. Contact administrator (see GitHub) to query reactivation.</strong></li>*/}
-            <li><button className="btn btn-outline-warning btn-sm mb-2"><FaAws/></button> Login securely with AWS (it's free)</li>
             <li><button className="btn btn-outline-warning btn-sm"><AiFillOpenAI/></button> Input your OpenAI API key to query <br/> 
               {/*eslint-disable-next-line*/}
               <em><small>- your API key is session-scoped and never sent to our servers, visit <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI's API key page</a> </small></em> <br/>
