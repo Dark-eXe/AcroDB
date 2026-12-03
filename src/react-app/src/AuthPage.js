@@ -1,25 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AiFillOpenAI } from "react-icons/ai";
-import { FaAws } from "react-icons/fa";
 
-function AuthPage({ openaiKey, setOpenaiKey, handleLogin, isAuthenticated }) {
+function AuthPage({ openaiKey, setOpenaiKey }) {
   const [showApiModal, setShowApiModal] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const storedKey = sessionStorage.getItem("openai_api_key");
-    const openaiReady = storedKey || openaiKey;
-
-    if (isAuthenticated && openaiReady) {
-      console.log("Navigating to /")
-      navigate("/", { replace: true });
-    }
-  }, [isAuthenticated, openaiKey, navigate]);
-
-
   const handleSaveApiKey = () => {
+    sessionStorage.setItem("openai_api_key", openaiKey);
     setShowApiModal(false);
+    navigate("/", { replace: true });
   };
 
   return (
@@ -37,19 +27,8 @@ function AuthPage({ openaiKey, setOpenaiKey, handleLogin, isAuthenticated }) {
 
       <div className="container text-center mt-5 text-white bg-black bg-opacity-75">
         <br />
-        <h6>Authenticate with AWS and OpenAI Credentials</h6> <br />
-
-        {!isAuthenticated && (
-          <button className="btn btn-outline-warning btn-lg mb-3" onClick={handleLogin}>
-            <FaAws />
-          </button>
-        )}
-
-        {isAuthenticated && (
-          <div className="btn btn-outline-success btn-lg mb-3">
-            <FaAws />
-          </div>
-        )}
+        <h6>Connect your OpenAI API Key</h6>
+        <br />
 
         <button
           className={`btn btn-lg mb-2 ${openaiKey ? "btn-outline-success" : "btn-outline-warning"}`}

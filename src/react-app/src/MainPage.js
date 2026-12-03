@@ -14,7 +14,7 @@ import { MdExpandMore } from "react-icons/md";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 
-function MainPage({ openaiKey, isAuthenticated }) {
+function MainPage({ openaiKey }) {
   const [query, setQuery] = useState("");
   const [response, setResponse] = useState([]);
   const [page, setPage] = useState(1);
@@ -121,7 +121,7 @@ function MainPage({ openaiKey, isAuthenticated }) {
     }
   };
 
-  const disabled = !query.trim() || !isAuthenticated || !openaiKey;
+  const disabled = !query.trim() || !openaiKey;
 
   const filtered = response.filter(item =>
     typeof item === "string" || JSON.stringify(item).toLowerCase().includes(searchTerm)
@@ -133,7 +133,7 @@ function MainPage({ openaiKey, isAuthenticated }) {
         <source src="/mv.mp4" type="video/mp4" />
       </video>
       <div className="container text-center mt-5 pt-4 bg-black bg-opacity-75">
-        {(!isAuthenticated || !openaiKey) ? (
+        {(!openaiKey) ? (
           <small className="d-block mb-2">
             Please authenticate:
             <Link className="nav-link" to="/auth">
