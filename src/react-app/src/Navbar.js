@@ -44,7 +44,7 @@ function NavBar() {
                 style={{ height: "95px" }}
               />
               <br/>
-              <small style={{ fontSize: "0.9rem"}}>Chat-queried NoSQL database for gymnasts and parkour practitioners.</small>
+              <small style={{ fontSize: "0.9rem"}}>Chat-queried database for gymnasts and parkour practitioners.</small>
             </Navbar.Brand>
           </div>
 
